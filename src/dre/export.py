@@ -58,13 +58,13 @@ def export_all(con, cfg: dict, raw_dir: Path, out_dir: Path, dashboard_dir: Path
         df.to_csv(reports_dir / f"{name}.csv", index=False)
     latest = weeks[-1]
     with pd.ExcelWriter(out_dir / "reconciliation_results.xlsx", engine="openpyxl") as xw:
-        pw.to_excel(xw, "KPIs by partner and week", index=False)
-        rank.to_excel(xw, "Partner ranking", index=False)
-        ev_m.to_excel(xw, "Matching accuracy", index=False)
-        ev_t.to_excel(xw, "Threshold analysis", index=False)
-        ev_d.to_excel(xw, "Error detection", index=False)
-        pareto.head(200).to_excel(xw, "Top exposure products", index=False)
-        disc[(disc.week_date == latest) & (disc.severity == "high")].head(50000).to_excel(xw, "High severity latest week", index=False)
+        pw.to_excel(xw, sheet_name="KPIs by partner and week", index=False)
+        rank.to_excel(xw, sheet_name="Partner ranking", index=False)
+        ev_m.to_excel(xw, sheet_name="Matching accuracy", index=False)
+        ev_t.to_excel(xw, sheet_name="Threshold analysis", index=False)
+        ev_d.to_excel(xw, sheet_name="Error detection", index=False)
+        pareto.head(200).to_excel(xw, sheet_name="Top exposure products", index=False)
+        disc[(disc.week_date == latest) & (disc.severity == "high")].head(50000).to_excel(xw, sheet_name="High severity latest week", index=False)
 
     # ---- dashboard JSON
     cube = R("SELECT partner_id AS partner, week_date AS week, category, severity, status, COUNT(*) AS n, "
