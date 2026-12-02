@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "tolerances": {
+    "price_pct": 0.02,
+    "weight_pct": 0.05,
+    "weight_abs_kg": 0.05,
+    "qty_pct": 0.10,
+    "qty_abs": 5
+  },
+  "matching": {
+    "fuzzy_threshold": 88,
+    "fuzzy_margin": 3,
+    "fuzzy_floor": 60,
+    "weight_match_pct": 0.05
+  },
+  "required_fields": ["item_id", "name", "brand", "price", "weight", "qty"],
+  "quality_score_weights": {"completeness": 0.35, "validity": 0.30, "uniqueness": 0.15, "consistency": 0.20},
+  "severity": {
+    "high_exposure_eur": 2000,
+    "medium_exposure_eur": 300,
+    "high_pct": 0.20,
+    "medium_pct": 0.08
+  },
+  "assumptions": {
+    "manual_minutes_per_record": 0.75,
+    "review_minutes_per_discrepancy": 2.0,
+    "note": "Illustrative planning assumptions, not measured values."
+  }
+}

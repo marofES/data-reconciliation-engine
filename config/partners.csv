@@ -1,0 +1,6 @@
+partner_id,name,country,format,decimal,date_format,weight_unit,id_pattern
+S1,Voltek Supply GmbH,DE,csv,",",%d/%m/%Y,kg,^VT-\d+$
+S2,Nordic Components AB,SE,xlsx,.,%m/%d/%Y,lb,^NC\d+$
+S3,Iberia Electro SL,ES,csv,.,%Y-%m-%d,g,^IB-\d+$
+S4,Polska Hurt Sp. z o.o.,PL,json,.,%Y%m%d,mixed,^PH\d+$
+S5,Benelux Distri BV,NL,xml,.,%d-%m-%Y,kg,^BD/\d+$
