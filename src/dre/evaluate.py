@@ -64,3 +64,66 @@ def evaluate_matching(con, raw_dir: Path, cfg: dict) -> dict:
     db.write_df(con, "eval_threshold", th)
     best = th.loc[th.f1.idxmax()]
     return {"records": len(d), "true_matches": n_true, "overall": ev.iloc[-1].to_dict(), "best_threshold": int(best.threshold), "best_f1": float(best.f1), "configured_threshold": cfg["matching"]["fuzzy_threshold"]}
+
+
+def evaluate_detection(con, raw_dir: Path) -> pd.DataFrame:
+    """Compare what the pipeline flagged with every problem the generator injected."""
+    raw_dir = Path(raw_dir)
+    inj = pd.read_csv(raw_dir / "truth" / "injected_errors.csv", dtype={"true_product_id": str}).fillna("")
+    miss = pd.read_csv(raw_dir / "truth" / "expected_missing.csv")
+    d = db.read(con, "SELECT partner_id, week_date, row_number, supplier_item_id, product_id, category, field FROM discrepancy")
+    weeks = sorted(d.week_date.unique())
+    inj = inj.rename(columns={"partner": "partner_id", "week": "week_date"})
+    miss = miss.rename(columns={"partner": "partner_id", "week": "week_date"})
+    inj["field"] = inj.field.replace({"qty": "quantity"})
+
+    # rows inside a duplicated (partner, week, item) group are ambiguous at row level: judge duplicates per group
+    dup_truth = inj[inj.error_type == "duplicate_row"][["partner_id", "week_date", "supplier_item_id"]].drop_duplicates()
+    dup_det = d[(d.category == "duplicate") & (d.field == "row")][["partner_id", "week_date", "supplier_item_id"]].drop_duplicates()
+    grp = pd.concat([dup_truth, dup_det]).drop_duplicates()
+    grp["_g"] = 1
+
+    def exclude_groups(df):
+        m = df.merge(grp, on=["partner_id", "week_date", "supplier_item_id"], how="left")
+        return m[m._g.isna()].drop(columns="_g")
+
+    rows = []
+
+    def score(name, truth: set, det: set, note=""):
+        tp = len(truth & det)
+        rows.append({"problem_type": name, "injected": len(truth), "flagged": len(det), "true_positives": tp,
+                     "precision": round(tp / len(det), 4) if det else None, "recall": round(tp / len(truth), 4) if truth else None, "note": note})
+
+    key = lambda df, cols: set(map(tuple, df[cols].astype(str).values))
+    rc = ["partner_id", "week_date", "row_number"]
+    score("duplicate rows", key(dup_truth, ["partner_id", "week_date", "supplier_item_id"]), key(dup_det, ["partner_id", "week_date", "supplier_item_id"]), "judged per partner/week/item group")
+    for fld in ("name", "price", "weight"):
+        t = exclude_groups(inj[(inj.error_type == "missing_value") & (inj.field == fld)])
+        dd = exclude_groups(d[(d.category == "missing_value") & (d.field == fld) & (d.row_number > 0)])
+        score(f"missing {fld}", key(t, rc), key(dd, rc))
+    for fld in ("price", "quantity"):
+        t = exclude_groups(inj[(inj.error_type == "invalid_value") & (inj.field == fld)])
+        dd = exclude_groups(d[(d.category == "invalid_value") & (d.field == fld)])
+        score(f"invalid {fld}", key(t, rc), key(dd, rc))
+    for fld, cat in (("price", "value_mismatch"), ("weight", "value_mismatch"), ("quantity", "quantity_mismatch")):
+        t = exclude_groups(inj[(inj.error_type == "value_mismatch") & (inj.field == fld)])
+        dd = exclude_groups(d[(d.category == cat) & (d.field == fld)])
+        score(f"{fld} mismatch vs master", key(t, rc), key(dd, rc))
+    t = exclude_groups(inj[inj.error_type == "price_change"])
+    dd = exclude_groups(d[d.category == "price_change"])
+    score("price change vs previous week", key(t, rc), key(dd, rc))
+    t = exclude_groups(inj[inj.error_type == "identifier_change"])
+    dd = exclude_groups(d[(d.category == "value_mismatch") & (d.field == "supplier_item_id")])
+    score("identifier change", key(t, rc), key(dd, rc))
+    t = inj[inj.error_type == "duplicate_product"][["partner_id", "week_date", "true_product_id"]].drop_duplicates()
+    dd = d[(d.category == "duplicate") & (d.field == "product")][["partner_id", "week_date", "product_id"]].drop_duplicates()
+    score("duplicate product (two ids)", key(t, ["partner_id", "week_date", "true_product_id"]), key(dd, ["partner_id", "week_date", "product_id"]), "judged per partner/week/product group")
+    t = exclude_groups(inj[inj.error_type == "supplier_only"])
+    dd = exclude_groups(d[(d.category == "missing_record") & (d.field == "not_in_master")])
+    score("supplier item not in master", key(t, rc), key(dd, rc))
+    t = miss[miss.week_date != weeks[0]]
+    dd = d[(d.category == "missing_record") & (d.field == "absent_from_submission")]
+    score("product missing from weekly file", key(t, ["partner_id", "week_date", "true_product_id"]), key(dd, ["partner_id", "week_date", "product_id"]), "first week excluded: there is no earlier submission to compare with")
+    out = pd.DataFrame(rows)
+    db.write_df(con, "eval_detection", out)
+    return out
