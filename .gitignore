@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+data/raw/
+data/warehouse.db
+data/warehouse.db-*
+.vercel
+.env.local
+.DS_Store
+.idea/
+.vscode/
