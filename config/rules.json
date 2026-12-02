@@ -8,7 +8,7 @@
     "qty_abs": 5
   },
   "matching": {
-    "fuzzy_threshold": 88,
+    "fuzzy_threshold": 94,
     "fuzzy_margin": 3,
     "fuzzy_floor": 60,
     "weight_match_pct": 0.05
