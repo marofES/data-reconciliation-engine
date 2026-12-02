@@ -165,8 +165,7 @@ def _fmt_num(v: float, decimals: int, decimal: str) -> str:
 
 def generate(out_dir: Path, seed: int = 7, n_master: Optional[int] = None) -> dict:
     global N_MASTER
-    if n_master:
-        N_MASTER = n_master
+    N_MASTER = n_master or 5000
     rng = np.random.default_rng(seed)
     out_dir = Path(out_dir)
     (out_dir / "truth").mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,9 @@
+method,matched,correct,precision,recall,share_of_true_matches
+exact_ean,52701,52466,0.9955,0.4593,0.4593
+exact_mpn,24722,24722,1.0,0.2164,0.2164
+exact_identifier,71,71,1.0,0.0006,0.0006
+rule_brand_name,32693,32693,1.0,0.2862,0.2862
+fuzzy_name_brand,3916,3892,0.9939,0.0341,0.0341
+all confirmed,109881,109881,1.0,0.962,0.962
+all suggested,4222,3963,0.9387,0.0347,0.0347
+all methods,114103,113844,0.9977,0.9967,0.9967

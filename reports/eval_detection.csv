@@ -1,0 +1,15 @@
+problem_type,injected,flagged,true_positives,precision,recall,note
+duplicate rows,1717,1717,1717,1.0,1.0,judged per partner/week/item group
+missing name,7357,7357,7357,1.0,1.0,
+missing price,4842,4842,4842,1.0,1.0,
+missing weight,8017,8017,8017,1.0,1.0,
+invalid price,543,543,543,1.0,1.0,
+invalid quantity,883,883,883,1.0,1.0,
+price mismatch vs master,23446,23360,23167,0.9917,0.9881,
+weight mismatch vs master,4782,5002,4763,0.9522,0.996,
+quantity mismatch vs master,10012,10229,10004,0.978,0.9992,
+price change vs previous week,4549,3871,3698,0.9553,0.8129,
+identifier change,240,238,238,1.0,0.9917,
+duplicate product (two ids),2211,2320,2157,0.9297,0.9756,judged per partner/week/product group
+supplier item not in master,3368,3483,3344,0.9601,0.9929,
+product missing from weekly file,1960,2095,1905,0.9093,0.9719,first week excluded: there is no earlier submission to compare with

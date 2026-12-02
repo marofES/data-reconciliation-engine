@@ -1,0 +1,101 @@
+rank_no,product_id,name,category,brand,partners,exposure_eur,cumulative_pct
+1,PROD-03305,Servo Motor B37 24V,Motors,Tecnoline,2,151745.67,1.14
+2,PROD-04043,Blade Fuse S23 IP65,Fuses,Quantel,3,147489.84,2.25
+3,PROD-01886,Battery Pack P22 3-Pole,Batteries,Omnitron,2,101405.88,3.02
+4,PROD-01654,Wall Cabinet X22 16A,Enclosures,Torquemax,1,101215.14,3.78
+5,PROD-02136,Pressure Sensor N11 3-Pole,Sensors,Lumitek,2,76896.3,4.36
+6,PROD-01916,Proximity Sensor E43 63A,Sensors,Torquemax,1,75750.84,4.93
+7,PROD-01478,Lead Acid Battery G24 2.5mm,Batteries,Solvik,2,71273.62,5.47
+8,PROD-02414,Miniature Breaker F10 230V,Circuit Breakers,Tecnoline,3,68596.49,5.98
+9,PROD-02960,Data Cable D29 IP65,Cables,Zenor,3,68046.86,6.5
+10,PROD-01978,Control Relay R21 400V,Relays,Solvik,2,61023.45,6.95
+11,PROD-02998,Stepper Motor T24 10m,Motors,Solvik,2,55076.97,7.37
+12,PROD-03157,Cartridge Fuse A26 750W,Fuses,Mecatron,2,54682.84,7.78
+13,PROD-03083,Miniature Breaker S49 3-Pole,Circuit Breakers,Brightwell,3,53759.71,8.19
+14,PROD-01405,Terminal Block T11 24V,Connectors,Quantel,3,53245.39,8.59
+15,PROD-04318,Toroidal Transformer A59 230V,Transformers,Cobaltis,1,52107.95,8.98
+16,PROD-00944,Circuit Breaker B11 750W,Circuit Breakers,Nordvolt,1,51965.9,9.37
+17,PROD-01486,Isolation Transformer C30 2.5mm,Transformers,Stratos,3,51665.32,9.76
+18,PROD-00371,LED Panel R10 100Ah,Lighting,Tecnoline,3,51662.62,10.15
+19,PROD-04574,Circuit Breaker E54 10m,Circuit Breakers,Voltrix,2,50444.64,10.53
+20,PROD-00636,Miniature Breaker M15 750W,Circuit Breakers,Brightwell,1,50207.13,10.91
+21,PROD-04317,Control Transformer M64 100Ah,Transformers,Lumitek,1,48002.4,11.27
+22,PROD-04731,Lead Acid Battery P47 24V,Batteries,Cobaltis,2,47494.85,11.63
+23,PROD-02801,Servo Motor P14 IP65,Motors,Quantel,2,47200.61,11.98
+24,PROD-01142,High Bay Light G22 16A,Lighting,Solvik,1,45779.15,12.33
+25,PROD-03352,Coaxial Cable C32 IP65,Cables,Zenor,2,45687.13,12.67
+26,PROD-01035,Floodlight K17 IP65,Lighting,Kraftwerk,1,44600.6,13.01
+27,PROD-03864,Push Button M24 230V,Switches,Ferrovia,3,43740.7,13.34
+28,PROD-04818,Blade Fuse F52 230V,Fuses,Nordvolt,2,43669.72,13.66
+29,PROD-01407,Power Relay G18 230V,Relays,Kraftwerk,3,43520.64,13.99
+30,PROD-03672,Battery Pack N36 230V,Batteries,Tecnoline,2,42815.63,14.32
+31,PROD-04604,Cartridge Fuse E22 750W,Fuses,Nordvolt,2,42166.74,14.63
+32,PROD-03313,Control Cable C24 100Ah,Cables,Ampera,2,41797.89,14.95
+33,PROD-00718,Limit Switch C19 2.5mm,Switches,Kraftwerk,2,41301.09,15.26
+34,PROD-01443,Photoelectric Sensor P14 24V,Sensors,Kraftwerk,1,41048.09,15.57
+35,PROD-02571,Power Cable R32 63A,Cables,Pyron,1,40295.08,15.87
+36,PROD-04626,Circuit Breaker H49 IP65,Circuit Breakers,Ferrovia,2,39783.06,16.17
+37,PROD-00906,Fuse Holder G18 IP65,Fuses,Mecatron,1,39475.8,16.47
+38,PROD-00011,Wall Cabinet Z10 2.5mm,Enclosures,Lumitek,3,38726.55,16.76
+39,PROD-02613,Blade Fuse T52 63A,Fuses,Torquemax,2,38609.54,17.05
+40,PROD-02891,Power Relay F16 750W,Relays,Torquemax,3,38480.53,17.34
+41,PROD-00719,Limit Switch X11 3-Pole,Switches,Arclight,2,38233.68,17.63
+42,PROD-00696,Cartridge Fuse P39 500VA,Fuses,Ferrovia,1,37977.42,17.91
+43,PROD-00619,Toggle Switch E18 500VA,Switches,Ferrovia,2,37666.73,18.2
+44,PROD-04528,Toggle Switch H37 500VA,Switches,Lumitek,3,37611.49,18.48
+45,PROD-03918,Gear Motor N36 10m,Motors,Elmark,1,37106.7,18.76
+46,PROD-00431,Floodlight R12 500VA,Lighting,Arclight,2,36943.69,19.04
+47,PROD-04393,Circuit Breaker H42 400V,Circuit Breakers,Ampera,2,36158.65,19.31
+48,PROD-00558,Steel Enclosure R9 230V,Enclosures,Nordvolt,1,35894.83,19.58
+49,PROD-01093,Blade Fuse T15 100Ah,Fuses,Lumitek,2,34787.58,19.84
+50,PROD-02428,Temperature Sensor P30 2.5mm,Sensors,Kraftwerk,1,34743.46,20.11
+51,PROD-02793,Control Relay G21 10m,Relays,Zenor,1,34736.4,20.37
+52,PROD-01010,Toroidal Transformer R18 24V,Transformers,Torquemax,1,34015.62,20.62
+53,PROD-03375,Floodlight R59 10m,Lighting,Omnitron,3,33590.52,20.88
+54,PROD-03576,Battery Pack H49 63A,Batteries,Torquemax,1,33544.46,21.13
+55,PROD-03067,Lead Acid Battery H42 500VA,Batteries,Dynamo Works,1,33230.51,21.38
+56,PROD-03317,Power Relay Z29 100Ah,Relays,Pyron,3,33106.3,21.63
+57,PROD-04021,Power Relay K31 10m,Relays,Solvik,1,32531.35,21.87
+58,PROD-01203,Fuse Holder D9 63A,Fuses,Pyron,1,32127.16,22.12
+59,PROD-01087,Terminal Block T25 500VA,Connectors,Sigmatec,1,31857.31,22.36
+60,PROD-02678,Lithium Battery A32 500VA,Batteries,Mecatron,2,31736.09,22.59
+61,PROD-03762,Circular Connector D28 10m,Connectors,Aeroline,1,31686.31,22.83
+62,PROD-02715,Isolation Transformer H31 IP65,Transformers,Nordvolt,1,31612.16,23.07
+63,PROD-02212,Junction Box F14 750W,Enclosures,Kraftwerk,2,31046.98,23.3
+64,PROD-03754,Cartridge Fuse G28 750W,Fuses,Brightwell,2,30906.35,23.54
+65,PROD-02596,LED Panel R12 10m,Lighting,Solvik,2,30868.15,23.77
+66,PROD-01674,Cartridge Fuse D19 63A,Fuses,Cobaltis,2,30810.28,24.0
+67,PROD-00947,Toroidal Transformer N10 16A,Transformers,Rhenatec,1,30463.88,24.23
+68,PROD-03496,Stepper Motor M24 400V,Motors,Aeroline,1,30362.64,24.46
+69,PROD-01389,Servo Motor H15 3-Pole,Motors,Torquemax,2,30210.96,24.69
+70,PROD-01162,Power Cable X11 IP65,Cables,Nordvolt,2,29961.87,24.91
+71,PROD-02425,Limit Switch S23 230V,Switches,Elmark,2,29721.64,25.14
+72,PROD-01954,Toroidal Transformer R18 750W,Transformers,Omnitron,2,29698.87,25.36
+73,PROD-01021,LED Panel T21 230V,Lighting,Rhenatec,3,28998.75,25.58
+74,PROD-00975,High Bay Light H23 500VA,Lighting,Kraftwerk,3,28445.46,25.79
+75,PROD-00650,Miniature Breaker G12 24V,Circuit Breakers,Ampera,2,28125.66,26.01
+76,PROD-04819,Pressure Sensor T53 100Ah,Sensors,Elmark,2,28007.67,26.22
+77,PROD-01826,Floodlight E30 24V,Lighting,Kraftwerk,1,27918.92,26.43
+78,PROD-00893,Control Transformer Z11 2.5mm,Transformers,Sigmatec,1,27910.89,26.64
+79,PROD-04985,Coaxial Cable R47 63A,Cables,Zenor,2,27892.82,26.85
+80,PROD-01146,Data Cable K9 2.5mm,Cables,Zenor,3,27728.05,27.06
+81,PROD-00194,Rotary Switch Z9 24V,Switches,Omnitron,2,27548.58,27.26
+82,PROD-03528,LED Panel B44 100Ah,Lighting,Lumitek,3,27380.07,27.47
+83,PROD-02412,Miniature Breaker A30 16A,Circuit Breakers,Solvik,3,27220.6,27.67
+84,PROD-03198,Power Cable T32 16A,Cables,Rhenatec,2,27114.62,27.88
+85,PROD-04243,Floodlight M32 63A,Lighting,Voltrix,2,26869.38,28.08
+86,PROD-03397,Isolation Transformer N59 16A,Transformers,Solvik,1,26738.65,28.28
+87,PROD-03950,Industrial Motor N25 100Ah,Motors,Brightwell,1,26552.64,28.48
+88,PROD-03856,Miniature Breaker R42 400V,Circuit Breakers,Rhenatec,2,26257.12,28.68
+89,PROD-01343,Circular Connector P16 2.5mm,Connectors,Omnitron,2,26081.28,28.88
+90,PROD-01570,LED Panel H29 24V,Lighting,Kraftwerk,3,25972.03,29.07
+91,PROD-04588,Blade Fuse N95 230V,Fuses,Voltrix,2,25936.87,29.27
+92,PROD-03458,Battery Pack S37 750W,Batteries,Kraftwerk,3,25913.37,29.46
+93,PROD-03201,Temperature Sensor E23 24V,Sensors,Zenor,2,25889.78,29.66
+94,PROD-04692,High Bay Light E35 230V,Lighting,Tecnoline,2,25648.12,29.85
+95,PROD-04366,Terminal Block M53 IP65,Connectors,Mecatron,1,25435.92,30.04
+96,PROD-02086,Floodlight N30 3-Pole,Lighting,Cobaltis,2,25038.21,30.23
+97,PROD-02348,Circuit Breaker M28 16A,Circuit Breakers,Elmark,1,24832.46,30.42
+98,PROD-04006,Steel Enclosure E37 63A,Enclosures,Quantel,3,24729.03,30.6
+99,PROD-00468,Wall Cabinet X15 24V,Enclosures,Kraftwerk,4,24719.0,30.79
+100,PROD-00773,Residual Current Breaker Z15 3-Pole,Circuit Breakers,Pyron,2,24290.93,30.97
