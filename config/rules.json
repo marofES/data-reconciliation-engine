@@ -22,8 +22,8 @@
     "medium_pct": 0.08
   },
   "assumptions": {
-    "manual_minutes_per_record": 0.75,
-    "review_minutes_per_discrepancy": 2.0,
-    "note": "Illustrative planning assumptions, not measured values."
+    "manual_minutes_per_record": 3.0,
+    "review_minutes_per_discrepancy": 3.0,
+    "note": "Illustrative planning assumptions, not measured values: 3 min to look a record up in the master, convert units and currency and compare three fields by hand; 3 min to investigate a record the pipeline flagged."
   }
 }
